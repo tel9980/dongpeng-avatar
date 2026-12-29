@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 东蓬氧化 · 徽标企业头像优化版 640x640：香槟金底、细金大环、六边形徽标、加大白色立体主字、金の英文/分隔、色卡、电话、姓名 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="blueBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#D8C4A0" id="bg1"/>
+      <stop offset="50%" stop-color="#EFE2CA" id="bg2"/>
+      <stop offset="100%" stop-color="#B99A6C" id="bg3"/>
+    </linearGradient>
+    <pattern id="brushed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="1" x2="6" y2="1" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="0.7"/>
+      <line x1="0" y1="4" x2="6" y2="4" stroke="#000000" stroke-opacity="0.03" stroke-width="0.6"/>
+    </pattern>
+    <radialGradient id="halo" cx="0.5" cy="0.3" r="0.58">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#183B59" stop-opacity="0" id="glow2"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A3620" id="m1"/>
+      <stop offset="45%" stop-color="#2F2213" id="m2"/>
+      <stop offset="52%" stop-color="#61492C" id="m3"/>
+      <stop offset="100%" stop-color="#241A10" id="m4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8A5F22" id="g1"/>
+      <stop offset="50%" stop-color="#6E4A18" id="g2"/>
+      <stop offset="100%" stop-color="#4E3410" id="g3"/>
+    </linearGradient>
+    <linearGradient id="hexFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2E6D0" id="h1"/>
+      <stop offset="50%" stop-color="#C9A874" id="h2"/>
+      <stop offset="100%" stop-color="#8A6A3E" id="h3"/>
+    </linearGradient>
+    <filter id="titleShadow" x="-10%" y="-14%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#E8D9BE" flood-opacity="0.42" id="titleDrop"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#blueBg)"/>
+  <rect width="640" height="640" fill="url(#brushed)"/>
+  <rect width="640" height="640" fill="url(#halo)"/>
+
+  <!-- 中央大细金环：约占画面85%，圆形裁切后完整 -->
+  <g id="rings" fill="none" stroke="url(#gold)" opacity="0.65">
+    <circle cx="320" cy="320" r="272" stroke-width="1.4"/>
+    <circle cx="320" cy="320" r="261" stroke-width="0.7" opacity="0.55"/>
+  </g>
+
+  <!-- 六边形铝型材截面徽标 -->
+  <g id="emblem" transform="translate(320, 128) scale(0.9)">
+    <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="url(#hexFace)" stroke="url(#gold)" stroke-width="2.2"/>
+    <polygon id="hexInner" points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="#3A2A17" stroke="#E6D2AE" stroke-width="1.4"/>
+    <g stroke="url(#gold)" stroke-width="1.5" opacity="0.92">
+      <line x1="0" y1="-34" x2="0" y2="-17"/>
+      <line x1="29" y1="-17" x2="14.5" y2="-8.5"/>
+      <line x1="29" y1="17" x2="14.5" y2="8.5"/>
+      <line x1="0" y1="34" x2="0" y2="17"/>
+      <line x1="-29" y1="17" x2="-14.5" y2="8.5"/>
+      <line x1="-29" y1="-17" x2="-14.5" y2="-8.5"/>
+    </g>
+    <rect id="hexRect" x="-11" y="-11" width="22" height="22" fill="#2E2113" stroke="#E6D2AE" stroke-width="0.9"/>
+    <circle cx="0" cy="0" r="5" fill="url(#gold)"/>
+  </g>
+
+  <!-- 主标题：加大加粗白色立体大字 -->
+  <text id="t-title" x="320" y="290" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="110" font-weight="900" letter-spacing="4" fill="url(#metal)"
+        stroke="url(#metal)" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke"
+        filter="url(#titleShadow)">东蓬氧化</text>
+  <!-- 英文品牌名 + 中文/英文口号 -->
+  <text id="t-entitle" x="320" y="326" text-anchor="middle" font-family="Arial, sans-serif"
+        font-size="15" font-weight="700" letter-spacing="3.2" fill="url(#gold)">DONGPENG PRECISION ANODIZING</text>
+  <text id="t-sloganCn" x="320" y="348" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="15" font-weight="700" letter-spacing="4" fill="url(#gold)">专业 · 品质 · 高效</text>
+
+  <!-- 金色菱形分隔 -->
+  <g id="divider">
+    <polygon points="320,380 327,387 320,394 313,387" fill="url(#gold)"/>
+    <circle cx="320" cy="404" r="1.8" fill="url(#gold)" opacity="0.85"/>
+  </g>
+
+  <!-- 工艺项（白色） -->
+  <text id="t-services" x="320" y="426" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="18" font-weight="500" letter-spacing="4.2" fill="#4A3620">抛光 · 拉丝 · 喷砂 · 氧化 · 染色</text>
+
+  <!-- 阳极氧化色卡：6 格色样 -->
+  <g id="swatchBar" transform="translate(190, 444)">
+    <rect x="0"   y="0" width="40" height="9" fill="#DFE6EC"/>
+    <rect x="44"  y="0" width="40" height="9" fill="#D9C39A"/>
+    <rect x="88"  y="0" width="40" height="9" fill="#C29652"/>
+    <rect x="132" y="0" width="40" height="9" fill="#5A626B"/>
+    <rect x="176" y="0" width="40" height="9" fill="#1E2228"/>
+    <rect x="220" y="0" width="40" height="9" fill="#8C5A38"/>
+    <rect x="0" y="0" width="260" height="9" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="0.6"/>
+  </g>
+
+  <!-- 分隔细线：把企业信息块与下方联系信息分开 -->
+  <g id="contactDivider">
+    <line x1="220" y1="466" x2="420" y2="466" stroke="url(#gold)" stroke-width="0.9" opacity="0.55"/>
+  </g>
+
+  <!-- 电话一行 -->
+  <text id="t-phone" x="320" y="506" text-anchor="middle" font-family="Arial, sans-serif"
+        font-size="32" font-weight="900" letter-spacing="2.2" fill="#6E4310"
+        stroke="#6E4310" stroke-width="0.9" paint-order="stroke">173 2958 4272</text>
+
+  <!-- 姓名：最后一行、落款 -->
+  <text id="t-name" x="320" y="548" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="26" font-weight="800" letter-spacing="6" fill="#4A3620">财务</text>
+</svg>

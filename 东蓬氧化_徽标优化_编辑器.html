@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>东蓬氧化 · 徽标头像编辑器</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; background:#eef1f5; color:#222; }
+  .wrap { display:flex; min-height:100vh; }
+  .panel { width:350px; padding:22px; background:#fff; box-shadow:2px 0 12px rgba(0,0,0,.06); overflow-y:auto; }
+  h1 { font-size:18px; margin:0 0 6px; color:#0B2C4A; }
+  .hint { font-size:12px; color:#888; margin-bottom:16px; line-height:1.6; }
+  label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:8px 10px; border:1px solid #d5dae3; border-radius:6px; font-size:14px; font-family:inherit; }
+  .btns { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  button { padding:9px 13px; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-family:inherit; }
+  .primary { background:#0B2C4A; color:#fff; } .primary:hover { background:#071E33; }
+  .ghost { background:#eef2fa; color:#0B2C4A; }
+  .stage { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; gap:8px; }
+  .stage svg { width:min(50vh, 420px); height:auto; box-shadow:0 12px 40px rgba(0,0,0,.18); }
+  .stage .circle { width:min(50vh, 420px); height:min(50vh, 420px); border-radius:50%; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.2); }
+  .stage .circle svg { width:100%; height:100%; box-shadow:none; }
+  .preview-label { font-size:12px; color:#777; }
+  .swatches { display:flex; gap:8px; margin-top:4px; }
+  .sw { width:42px; height:30px; border-radius:5px; border:2px solid transparent; cursor:pointer; }
+  .sw.active { border-color:#0B2C4A; }
+  .chk { display:flex; align-items:center; gap:6px; font-size:12px; color:#666; font-weight:400; margin-top:9px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>东蓬氧化 · 徽标头像编辑器</h1>
+    <div class="hint">按你给的参考版式优化：对称徽标 + 细金环 + 加大白金属立体大字 + 亮蓝底 + 英文/工艺/电话/落款一行。方形圆形同步预览。</div>
+
+    <label>品牌主标题（白色大字）</label><input type="text" id="f-title" value="东蓬氧化">
+    <label>英文品牌名（金色）</label><input type="text" id="f-entitle" value="DONGPENG PRECISION ANODIZING">
+    <label>中文口号（金色）</label><input type="text" id="f-sloganCn" value="专业 · 品质 · 高效">
+    <label>工艺项</label><input type="text" id="f-services" value="抛光 · 拉丝 · 喷砂 · 氧化 · 染色">
+    <label>电话</label><input type="text" id="f-phone" value="173 2958 4272">
+    <label>姓名（最后一行）</label><input type="text" id="f-name" value="罗开">
+
+    <label>配色方案</label>
+    <div class="swatches" id="themes">
+      <div class="sw active" data-theme="navy" style="background:linear-gradient(135deg,#346E99,#D5AE68)" title="亮蓝金（默认）"></div>
+      <div class="sw" data-theme="silver" style="background:linear-gradient(135deg,#C7D2DC,#3A4E63)" title="银灰钛色"></div>
+      <div class="sw" data-theme="champagne" style="background:linear-gradient(135deg,#F0E3CB,#B9925A)" title="香槟金"></div>
+      <div class="sw" data-theme="royal" style="background:linear-gradient(135deg,#092A78,#FFD429)" title="经典蓝黄"></div>
+      <div class="sw" data-theme="black" style="background:linear-gradient(135deg,#16181C,#D6B87A)" title="黑钛香槟"></div>
+      <div class="sw" data-theme="teal" style="background:linear-gradient(135deg,#0A3F47,#D9BA74)" title="青墨钛金"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="f-ring" checked> 显示细金环</label>
+    <label class="chk"><input type="checkbox" id="f-swatch" checked> 显示氧化色卡</label>
+    <label class="chk"><input type="checkbox" id="f-contact-show" checked> 显示电话与姓名</label>
+
+    <div class="btns">
+      <button class="primary" onclick="downloadPNG(false)">下载方形 PNG</button>
+      <button class="ghost" onclick="downloadPNG(true)">下载圆形 PNG</button>
+      <button class="ghost" onclick="downloadSVG()">下载 SVG</button>
+      <button class="ghost" onclick="location.reload()">恢复示例</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="preview-label">方形预览</div>
+    <svg id="poster" xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="blueBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#1E4668" id="bg1"/>
+      <stop offset="50%" stop-color="#346E99" id="bg2"/>
+      <stop offset="100%" stop-color="#183B59" id="bg3"/>
+    </linearGradient>
+    <pattern id="brushed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="1" x2="6" y2="1" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="0.7"/>
+      <line x1="0" y1="4" x2="6" y2="4" stroke="#000000" stroke-opacity="0.03" stroke-width="0.6"/>
+    </pattern>
+    <radialGradient id="halo" cx="0.5" cy="0.3" r="0.58">
+      <stop offset="0%" stop-color="#8BC4ED" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#183B59" stop-opacity="0" id="glow2"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" id="m1"/>
+      <stop offset="45%" stop-color="#E7EFF6" id="m2"/>
+      <stop offset="52%" stop-color="#AEBFCC" id="m3"/>
+      <stop offset="100%" stop-color="#F4F8FC" id="m4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7E2AA" id="g1"/>
+      <stop offset="50%" stop-color="#D5AE68" id="g2"/>
+      <stop offset="100%" stop-color="#9C7539" id="g3"/>
+    </linearGradient>
+    <linearGradient id="hexFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8EFF5" id="h1"/>
+      <stop offset="50%" stop-color="#A4B5C3" id="h2"/>
+      <stop offset="100%" stop-color="#617587" id="h3"/>
+    </linearGradient>
+    <filter id="titleShadow" x="-10%" y="-14%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#0A1E30" flood-opacity="0.42" id="titleDrop"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#blueBg)"/>
+  <rect width="640" height="640" fill="url(#brushed)"/>
+  <rect width="640" height="640" fill="url(#halo)"/>
+
+  <!-- 中央大细金环：约占画面85%，圆形裁切后完整 -->
+  <g id="rings" fill="none" stroke="url(#gold)" opacity="0.65">
+    <circle cx="320" cy="320" r="272" stroke-width="1.4"/>
+    <circle cx="320" cy="320" r="261" stroke-width="0.7" opacity="0.55"/>
+  </g>
+
+  <!-- 六边形铝型材截面徽标 -->
+  <g id="emblem" transform="translate(320, 128) scale(0.9)">
+    <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="url(#hexFace)" stroke="url(#gold)" stroke-width="2.2"/>
+    <polygon id="hexInner" points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="#0B1A2B" stroke="#C7D5E0" stroke-width="1.4"/>
+    <g stroke="url(#gold)" stroke-width="1.5" opacity="0.92">
+      <line x1="0" y1="-34" x2="0" y2="-17"/>
+      <line x1="29" y1="-17" x2="14.5" y2="-8.5"/>
+      <line x1="29" y1="17" x2="14.5" y2="8.5"/>
+      <line x1="0" y1="34" x2="0" y2="17"/>
+      <line x1="-29" y1="17" x2="-14.5" y2="8.5"/>
+      <line x1="-29" y1="-17" x2="-14.5" y2="-8.5"/>
+    </g>
+    <rect id="hexRect" x="-11" y="-11" width="22" height="22" fill="#0D2036" stroke="#C7D5E0" stroke-width="0.9"/>
+    <circle cx="0" cy="0" r="5" fill="url(#gold)"/>
+  </g>
+
+  <!-- 主标题：加大加粗白色立体大字 -->
+  <text id="t-title" x="320" y="290" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="110" font-weight="900" letter-spacing="4" fill="url(#metal)"
+        stroke="url(#metal)" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke"
+        filter="url(#titleShadow)">东蓬氧化</text>
+  <!-- 英文品牌名 + 中文/英文口号 -->
+  <text id="t-entitle" x="320" y="326" text-anchor="middle" font-family="Arial, sans-serif"
+        font-size="15" font-weight="700" letter-spacing="3.2" fill="url(#gold)">DONGPENG PRECISION ANODIZING</text>
+  <text id="t-sloganCn" x="320" y="348" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="15" font-weight="700" letter-spacing="4" fill="url(#gold)">专业 · 品质 · 高效</text>
+
+  <!-- 金色菱形分隔 -->
+  <g id="divider">
+    <polygon points="320,380 327,387 320,394 313,387" fill="url(#gold)"/>
+    <circle cx="320" cy="404" r="1.8" fill="url(#gold)" opacity="0.85"/>
+  </g>
+
+  <!-- 工艺项（白色） -->
+  <text id="t-services" x="320" y="426" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="18" font-weight="500" letter-spacing="4.2" fill="#EDF3F9">抛光 · 拉丝 · 喷砂 · 氧化 · 染色</text>
+
+  <!-- 阳极氧化色卡：6 格色样 -->
+  <g id="swatchBar" transform="translate(190, 444)">
+    <rect x="0"   y="0" width="40" height="9" fill="#DFE6EC"/>
+    <rect x="44"  y="0" width="40" height="9" fill="#D9C39A"/>
+    <rect x="88"  y="0" width="40" height="9" fill="#C29652"/>
+    <rect x="132" y="0" width="40" height="9" fill="#5A626B"/>
+    <rect x="176" y="0" width="40" height="9" fill="#1E2228"/>
+    <rect x="220" y="0" width="40" height="9" fill="#8C5A38"/>
+    <rect x="0" y="0" width="260" height="9" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="0.6"/>
+  </g>
+
+  <!-- 分隔细线：把企业信息块与下方联系信息分开 -->
+  <g id="contactDivider">
+    <line x1="220" y1="466" x2="420" y2="466" stroke="url(#gold)" stroke-width="0.9" opacity="0.55"/>
+  </g>
+
+  <g id="contactGroup">
+  <!-- 电话一行 -->
+  <text id="t-phone" x="320" y="506" text-anchor="middle" font-family="Arial, sans-serif"
+        font-size="32" font-weight="900" letter-spacing="2.2" fill="#FFE2AA"
+        stroke="#FFE2AA" stroke-width="0.9" paint-order="stroke">173 2958 4272</text>
+
+  <!-- 姓名：最后一行、落款 -->
+  <text id="t-name" x="320" y="548" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="26" font-weight="800" letter-spacing="4" fill="#FFFFFF">罗开</text>
+  </g>
+</svg>
+    <div class="preview-label">圆形头像效果</div>
+    <div class="circle" id="circleStage"></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const poster = $('poster');
+const sync = () => { $('circleStage').innerHTML = serializeSVG(); };
+const updateText = (id, val) => { const el = poster.querySelector('#'+id); if (el) el.textContent = val; sync(); };
+const bind = (a,b) => $(a).addEventListener('input', e => updateText(b, e.target.value));
+bind('f-title','t-title'); bind('f-entitle','t-entitle'); bind('f-services','t-services');
+bind('f-sloganCn','t-sloganCn'); bind('f-phone','t-phone'); bind('f-name','t-name');
+
+const themes = {
+  navy:  { bg:['#1E4668','#346E99','#183B59'], glow:'#8BC4ED', gold:['#F7E2AA','#D5AE68','#9C7539'], light:'#DCE8F3', phone:'#FFE2AA' },
+  silver: { bg:['#6D8298','#A9BBCB','#4E6278'], glow:'#E3EEF7', gold:['#FFF5D8','#E2C68E','#AE8A4F'], metal:['#FFFFFF','#F2F6FA','#C8D4DF','#FFFFFF'], shadow:'#243746', light:'#F2F7FC', phone:'#FFF0C2' },
+  champagne: { bg:['#D8C4A0','#EFE2CA','#B99A6C'], glow:'#FFF7E6', gold:['#8A5F22','#6E4A18','#4E3410'], metal:['#4A3620','#2F2213','#61492C','#241A10'], shadow:'#E8D9BE', light:'#4A3620', phone:'#6E4310', hex:['#F2E6D0','#C9A874','#8A6A3E'], hexInner:'#3A2A17', hexStroke:'#E6D2AE', hexRect:'#2E2113' },
+  royal: { bg:['#092A78','#0F3B9C','#1749B4'], glow:'#3C6FE0', gold:['#FFF3A8','#FFD429','#E5A800'], light:'#DCE8F3', phone:'#FFE2AA' },
+  black: { bg:['#181A1E','#24272D','#0D0F12'], glow:'#4B515C', gold:['#F5E4BE','#D6B87A','#A38345'], light:'#DCE8F3', phone:'#FFE2AA' },
+  teal:  { bg:['#0A3F47','#125A63','#05292E'], glow:'#2B7C86', gold:['#F5E3BD','#D9BA74','#A1803C'], light:'#DCE8F3', phone:'#FFE2AA' }
+};
+document.querySelectorAll('#themes .sw').forEach(sw => sw.addEventListener('click', () => {
+  document.querySelectorAll('#themes .sw').forEach(x=>x.classList.remove('active'));
+  sw.classList.add('active');
+  const t = themes[sw.dataset.theme];
+  ['bg1','bg2','bg3'].forEach((id,i) => poster.querySelector('#'+id).setAttribute('stop-color', t.bg[i]));
+  poster.querySelector('#halo stop[offset="0%"]').setAttribute('stop-color', t.glow);
+  poster.querySelector('#glow2').setAttribute('stop-color', t.bg[2]);
+  ['g1','g2','g3'].forEach((id,i) => poster.querySelector('#'+id).setAttribute('stop-color', t.gold[i]));
+  ['m1','m2','m3','m4'].forEach((id,i) => poster.querySelector('#'+id).setAttribute('stop-color', (t.metal || ['#FFFFFF','#E7EFF6','#AEBFCC','#F4F8FC'])[i]));
+  poster.querySelector('#titleDrop').setAttribute('flood-color', t.shadow || '#0A1E30');
+  ['t-sloganEn','t-services','t-name'].forEach(id => poster.querySelector('#'+id).setAttribute('fill', t.light));
+  poster.querySelector('#t-phone').setAttribute('fill', t.phone);
+  poster.querySelector('#t-phone').setAttribute('stroke', t.phone);
+  ['h1','h2','h3'].forEach((id,i) => poster.querySelector('#'+id).setAttribute('stop-color', (t.hex || ['#E8EFF5','#A4B5C3','#617587'])[i]));
+  poster.querySelector('#hexInner').setAttribute('fill', t.hexInner || '#0B1A2B');
+  poster.querySelector('#hexInner').setAttribute('stroke', t.hexStroke || '#C7D5E0');
+  poster.querySelector('#hexRect').setAttribute('fill', t.hexRect || '#0D2036');
+  poster.querySelector('#hexRect').setAttribute('stroke', t.hexStroke || '#C7D5E0');
+  sync();
+}));
+$('f-ring').addEventListener('change', e => { poster.querySelector('#rings').style.display = e.target.checked ? '' : 'none'; sync(); });
+$('f-contact-show').addEventListener('change', e => { poster.querySelector('#contactGroup').style.display = e.target.checked ? '' : 'none'; sync(); });
+$('f-swatch').addEventListener('change', e => { poster.querySelector('#swatchBar').style.display = e.target.checked ? '' : 'none'; sync(); });
+
+function serializeSVG(){
+  const c = poster.cloneNode(true);
+  c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  return new XMLSerializer().serializeToString(c);
+}
+function downloadSVG(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([serializeSVG()],{type:'image/svg+xml;charset=utf-8'}));
+  a.download = '东蓬氧化_徽标优化版.svg'; a.click();
+}
+function downloadPNG(round){
+  const url = URL.createObjectURL(new Blob([serializeSVG()],{type:'image/svg+xml;charset=utf-8'}));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = 640; c.height = 640;
+    const ctx = c.getContext('2d');
+    if (round) { ctx.beginPath(); ctx.arc(320,320,320,0,Math.PI*2); ctx.clip(); }
+    ctx.drawImage(img,0,0,640,640); URL.revokeObjectURL(url);
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png');
+    a.download = round ? '东蓬氧化_徽标优化_圆形.png' : '东蓬氧化_徽标优化_方形.png'; a.click();
+  };
+  img.onerror = () => { alert('导出失败，请改用下载 SVG'); URL.revokeObjectURL(url); };
+  img.src = url;
+}
+sync();
+</script>
+</body>
+</html>

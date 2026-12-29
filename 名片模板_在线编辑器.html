@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>名片 / 个人宣传海报模板编辑器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; background:#f2f4f8; color:#222; }
+  .wrap { display:flex; min-height:100vh; }
+  .panel { width:360px; padding:24px; background:#fff; box-shadow:2px 0 12px rgba(0,0,0,.06); overflow-y:auto; }
+  h1 { font-size:18px; margin:0 0 6px; color:#0F3B9C; }
+  .hint { font-size:12px; color:#888; margin-bottom:20px; line-height:1.6; }
+  label { display:block; font-size:13px; font-weight:600; margin:14px 0 6px; }
+  input[type=text], textarea { width:100%; padding:9px 10px; border:1px solid #d5dae3; border-radius:6px; font-size:14px; font-family:inherit; }
+  textarea { resize:vertical; height:64px; }
+  input[type=color] { width:60px; height:34px; border:1px solid #d5dae3; border-radius:6px; vertical-align:middle; }
+  .row { display:flex; align-items:center; gap:12px; }
+  .btns { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  button { padding:10px 16px; border:none; border-radius:6px; cursor:pointer; font-size:14px; font-family:inherit; }
+  .primary { background:#0F3B9C; color:#fff; }
+  .primary:hover { background:#0B2E7A; }
+  .ghost { background:#eef2fa; color:#0F3B9C; }
+  .stage { flex:1; display:flex; align-items:center; justify-content:center; padding:30px; }
+  .stage svg { width:min(72vh, 620px); height:auto; box-shadow:0 12px 40px rgba(0,0,0,.18); }
+  .upload { display:inline-block; padding:9px 14px; background:#eef2fa; color:#0F3B9C; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; }
+  .upload input { display:none; }
+  #fileName { font-size:12px; color:#888; margin-left:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>名片海报模板编辑器</h1>
+    <div class="hint">改文字、传照片，右侧实时预览，点「下载 PNG」即可导出 1181×1181 成品图。所有操作在本机浏览器完成，不上传任何资料。</div>
+
+    <label>姓名</label>
+    <input type="text" id="f-name" value="熊单金">
+
+    <label>电话</label>
+    <input type="text" id="f-phone" value="137 1064 0066">
+
+    <label>中文口号</label>
+    <input type="text" id="f-slogan" value="家居五金一体精工">
+
+    <label>英文口号（每行一句，最多三行）</label>
+    <textarea id="f-en">Masterful
+Craftsmanship
+Excellence</textarea>
+
+    <label>品牌英文（大 Logo）</label>
+    <input type="text" id="f-brand" value="Ceecent">
+
+    <label>品牌中文</label>
+    <input type="text" id="f-brandcn" value="西臣">
+
+    <label>人物照片（建议 ≥1000×1400，人物靠右）</label>
+    <div class="row">
+      <label class="upload">选择照片<input type="file" id="f-photo" accept="image/*"></label>
+      <span id="fileName">未选择（显示占位）</span>
+    </div>
+
+    <label>主题配色</label>
+    <div class="row">
+      <span style="font-size:13px">主色</span><input type="color" id="f-bg" value="#0F3B9C">
+      <span style="font-size:13px;margin-left:10px">点缀色</span><input type="color" id="f-accent" value="#E1251B">
+    </div>
+
+    <div class="btns">
+      <button class="primary" onclick="downloadPNG()">下载 PNG</button>
+      <button class="ghost" onclick="downloadSVG()">下载 SVG</button>
+      <button class="ghost" onclick="location.reload()">恢复示例</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg id="poster" xmlns="http://www.w3.org/2000/svg" width="1181" height="1181" viewBox="0 0 1181 1181">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#092A78" id="bg-stop1"/>
+          <stop offset="55%" stop-color="#0F3B9C" id="bg-stop2"/>
+          <stop offset="100%" stop-color="#1749B4" id="bg-stop3"/>
+        </linearGradient>
+        <linearGradient id="photoFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+          <stop offset="16%" stop-color="#000" stop-opacity="0.65"/>
+          <stop offset="32%" stop-color="#000" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="photoMask"><rect x="430" y="0" width="751" height="1181" fill="url(#photoFade)"/></mask>
+        <radialGradient id="glow" cx="0.72" cy="0.42" r="0.55">
+          <stop offset="0%" stop-color="#3C6FE0" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#0F3B9C" stop-opacity="0" id="glow-stop2"/>
+        </radialGradient>
+      </defs>
+
+      <rect width="1181" height="1181" fill="url(#bg)"/>
+      <rect width="1181" height="1181" fill="url(#glow)"/>
+      <path id="accent-shape" d="M 930 0 H 1181 V 285 C 1181 135 1085 38 930 0 Z" fill="#E1251B"/>
+      <path id="accent-shape2" d="M 1090 0 H 1181 V 95 C 1145 75 1112 42 1090 0 Z" fill="#FF3B30" opacity="0.55"/>
+
+      <g id="photoGroup" mask="url(#photoMask)">
+        <g id="placeholder">
+          <rect x="430" y="0" width="751" height="1181" fill="#123F9E"/>
+          <path d="M 700 1181 C 690 980 720 860 800 800 C 760 760 740 680 745 590 C 748 470 810 390 900 390 C 995 390 1055 470 1058 590 C 1062 685 1040 760 1000 800 C 1085 860 1120 980 1115 1181 Z" fill="#071B52" opacity="0.85"/>
+          <ellipse cx="900" cy="585" rx="122" ry="158" fill="#1B4CB0" opacity="0.9"/>
+          <path d="M 778 560 C 780 430 835 355 905 355 C 990 355 1030 430 1030 560 C 1015 500 980 455 900 455 C 830 455 795 500 778 560 Z" fill="#061844"/>
+          <text x="805" y="1080" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#AFC8FF" opacity="0.9">此处替换为人物照片</text>
+        </g>
+        <image id="photoImage" x="430" y="0" width="751" height="1181" preserveAspectRatio="xMidYMid slice" style="display:none"/>
+      </g>
+
+      <text id="t-name" x="96" y="205" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="102" font-weight="700" letter-spacing="10" fill="#FFFFFF">熊单金</text>
+      <text id="t-phone" x="100" y="282" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" letter-spacing="4" fill="#E8F0FF">137 1064 0066</text>
+      <text id="t-slogan" x="100" y="735" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="500" letter-spacing="13" fill="#F4F7FF">家居五金一体精工</text>
+      <text id="t-en1" x="100" y="805" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#D6E3FF">Masterful</text>
+      <text id="t-en2" x="100" y="843" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#D6E3FF">Craftsmanship</text>
+      <text id="t-en3" x="100" y="881" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#D6E3FF">Excellence</text>
+      <text id="t-brand" x="94" y="1040" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="126" font-weight="800" letter-spacing="1" fill="#FFFFFF">Ceecent</text>
+      <path id="logo-dot" d="M 592 916 L 608 898 L 600 924 Z" fill="#E1251B"/>
+      <text id="t-brandcn" x="100" y="1110" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="600" letter-spacing="16" fill="#EDF3FF">西臣</text>
+    </svg>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const bind = (inputId, targetId) => {
+  $(inputId).addEventListener('input', e => { $(targetId).textContent = e.target.value; });
+};
+bind('f-name','t-name'); bind('f-phone','t-phone'); bind('f-slogan','t-slogan');
+bind('f-brand','t-brand'); bind('f-brandcn','t-brandcn');
+
+$('f-en').addEventListener('input', e => {
+  const lines = e.target.value.split('\n');
+  for (let i = 1; i <= 3; i++) $('t-en' + i).textContent = lines[i-1] || '';
+});
+
+$('f-bg').addEventListener('input', e => {
+  const c = e.target.value;
+  $('bg-stop2').setAttribute('stop-color', c);
+  $('glow-stop2').setAttribute('stop-color', c);
+});
+$('f-accent').addEventListener('input', e => {
+  const c = e.target.value;
+  $('accent-shape').setAttribute('fill', c);
+  $('logo-dot').setAttribute('fill', c);
+});
+
+$('f-photo').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  $('fileName').textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    $('photoImage').setAttribute('href', ev.target.result);
+    $('photoImage').style.display = '';
+    $('placeholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+});
+
+function serializeSVG() {
+  const clone = $('poster').cloneNode(true);
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  return new XMLSerializer().serializeToString(clone);
+}
+function downloadSVG() {
+  const blob = new Blob([serializeSVG()], {type:'image/svg+xml;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '名片海报.svg';
+  a.click();
+}
+function downloadPNG() {
+  const svg = serializeSVG();
+  const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1181; canvas.height = 1181;
+    canvas.getContext('2d').drawImage(img, 0, 0, 1181, 1181);
+    URL.revokeObjectURL(url);
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = '名片海报.png';
+    a.click();
+  };
+  img.onerror = () => { alert('导出失败，请尝试「下载 SVG」后用浏览器打开另存'); URL.revokeObjectURL(url); };
+  img.src = url;
+}
+</script>
+</body>
+</html>

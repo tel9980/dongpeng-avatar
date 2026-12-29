@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 东蓬氧化厂 · 企业徽标头像版 640x640：对称构图、铝型材截面徽标、钛银金属渐变，圆形安全区 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="blueBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#0C1E33" id="bg1"/>
+      <stop offset="50%" stop-color="#132B46" id="bg2"/>
+      <stop offset="100%" stop-color="#071320" id="bg3"/>
+    </linearGradient>
+    <pattern id="brushed" width="6" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="6" y2="1" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="0.7"/>
+      <line x1="0" y1="4" x2="6" y2="4" stroke="#000000" stroke-opacity="0.05" stroke-width="0.6"/>
+    </pattern>
+    <radialGradient id="halo" cx="0.5" cy="0.28" r="0.55">
+      <stop offset="0%" stop-color="#3A6B9E" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#071320" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#E3ECF3"/>
+      <stop offset="52%" stop-color="#A9BCCB"/>
+      <stop offset="100%" stop-color="#F0F5FA"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3DBA0" id="g1"/>
+      <stop offset="50%" stop-color="#CFA863" id="g2"/>
+      <stop offset="100%" stop-color="#9A7238" id="g3"/>
+    </linearGradient>
+    <linearGradient id="hexFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6EEF5"/>
+      <stop offset="50%" stop-color="#9FB1C0"/>
+      <stop offset="100%" stop-color="#5D7183"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#blueBg)"/>
+  <rect width="640" height="640" fill="url(#brushed)"/>
+  <rect width="640" height="640" fill="url(#halo)"/>
+
+  <!-- 同心细金环：企业徽章感，圆形裁切后仍完整 -->
+  <g id="rings" fill="none" stroke="url(#gold)" opacity="0.45">
+    <circle cx="320" cy="320" r="288" stroke-width="1.2"/>
+    <circle cx="320" cy="320" r="278" stroke-width="0.6" opacity="0.6"/>
+  </g>
+
+  <!-- 徽标：六边形铝型材截面（外六边形金属面 + 深色内腔 + 四条加强筋） -->
+  <g id="emblem" transform="translate(320, 196)">
+    <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="url(#hexFace)" stroke="url(#gold)" stroke-width="2.4"/>
+    <polygon points="0,-40 34,-20 34,20 0,40 -34,20 -34,-20" fill="#0B1A2B" stroke="#C7D5E0" stroke-width="1.5"/>
+    <g stroke="url(#gold)" stroke-width="1.6" opacity="0.9">
+      <line x1="0" y1="-40" x2="0" y2="-20"/>
+      <line x1="34" y1="-20" x2="17" y2="-10"/>
+      <line x1="34" y1="20" x2="17" y2="10"/>
+      <line x1="0" y1="40" x2="0" y2="20"/>
+      <line x1="-34" y1="20" x2="-17" y2="10"/>
+      <line x1="-34" y1="-20" x2="-17" y2="-10"/>
+    </g>
+    <circle cx="0" cy="0" r="6" fill="url(#gold)"/>
+  </g>
+
+  <!-- 主品牌名：钛银金属渐变，克制无描边 -->
+  <text id="t-title" x="320" y="310" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="54" font-weight="800" letter-spacing="6" fill="url(#metal)">东蓬氧化厂</text>
+  <text id="t-entitle" x="320" y="342" text-anchor="middle" font-family="Arial, sans-serif"
+        font-size="14" font-weight="700" letter-spacing="3.5" fill="url(#gold)">DONGPENG ANODIZING PLANT</text>
+
+  <!-- 细金分割线 -->
+  <g id="divider">
+    <line x1="150" y1="364" x2="300" y2="364" stroke="url(#gold)" stroke-width="1" opacity="0.7"/>
+    <polygon points="320,359 325,364 320,369 315,364" fill="url(#gold)"/>
+    <line x1="340" y1="364" x2="490" y2="364" stroke="url(#gold)" stroke-width="1" opacity="0.7"/>
+  </g>
+
+  <!-- 工艺定位 -->
+  <text id="t-services" x="320" y="396" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+        font-size="17" font-weight="500" letter-spacing="3" fill="#DCE7F2">抛光 · 拉丝 · 喷砂 · 阳极氧化 · 染色</text>
+  <text id="t-advantage" x="320" y="420" text-anchor="middle" font-family="Arial, Noto Sans CJK SC, sans-serif"
+        font-size="12" font-weight="600" letter-spacing="2.2" fill="#9DB3C7">3.3M MAX · ALUMINUM SURFACE TREATMENT</text>
+
+  <!-- 阳极氧化色卡细条：像色样样板而非装饰 -->
+  <g id="swatchBar" transform="translate(170, 444)">
+    <rect x="0"   y="0" width="50" height="14" fill="#DFE6EC"/>
+    <rect x="50"  y="0" width="50" height="14" fill="#D9C39A"/>
+    <rect x="100" y="0" width="50" height="14" fill="#C29652"/>
+    <rect x="150" y="0" width="50" height="14" fill="#5A626B"/>
+    <rect x="200" y="0" width="50" height="14" fill="#1E2228"/>
+    <rect x="250" y="0" width="50" height="14" fill="#8C5A38"/>
+    <rect x="0" y="0" width="300" height="14" fill="none" stroke="#C9D6E2" stroke-opacity="0.5" stroke-width="0.8"/>
+  </g>
+
+  <!-- 联系人：低调一行，可关闭 -->
+  <g id="contactGroup">
+    <text id="t-contact" x="320" y="492" text-anchor="middle" font-family="Noto Sans CJK SC, Arial, sans-serif"
+          font-size="14" font-weight="500" letter-spacing="1.5" fill="#B8C8D8">熊单金  ·  137 1064 0066</text>
+  </g>
+</svg>

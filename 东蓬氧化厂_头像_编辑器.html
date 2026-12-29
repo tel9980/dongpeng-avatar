@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>东蓬氧化厂 · 头像编辑器</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; background:#f2f4f8; color:#222; }
+  .wrap { display:flex; min-height:100vh; }
+  .panel { width:360px; padding:22px; background:#fff; box-shadow:2px 0 12px rgba(0,0,0,.06); overflow-y:auto; }
+  h1 { font-size:18px; margin:0 0 6px; color:#0B4FA8; }
+  .hint { font-size:12px; color:#888; margin-bottom:18px; line-height:1.6; }
+  label { display:block; font-size:13px; font-weight:600; margin:11px 0 5px; }
+  input[type=text] { width:100%; padding:8px 10px; border:1px solid #d5dae3; border-radius:6px; font-size:14px; font-family:inherit; }
+  input[type=color] { width:58px; height:32px; border:1px solid #d5dae3; border-radius:6px; vertical-align:middle; }
+  .row { display:flex; align-items:center; gap:10px; }
+  .btns { display:flex; gap:8px; margin-top:20px; flex-wrap:wrap; }
+  button { padding:9px 13px; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-family:inherit; }
+  .primary { background:#0F3B9C; color:#fff; } .primary:hover { background:#0B2E7A; }
+  .ghost { background:#eef2fa; color:#0F3B9C; }
+  .stage { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:10px; }
+  .stage svg { width:min(58vh, 480px); height:auto; box-shadow:0 12px 40px rgba(0,0,0,.18); }
+  .stage .circle { width:min(58vh, 480px); height:min(58vh, 480px); border-radius:50%; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.2); }
+  .stage .circle svg { width:100%; height:100%; box-shadow:none; }
+  .upload { display:inline-block; padding:7px 12px; background:#eef2fa; color:#0F3B9C; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; }
+  .upload input { display:none; }
+  #fileName { font-size:12px; color:#888; }
+  .preview-label { font-size:12px; color:#777; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>东蓬氧化厂 · 头像编辑器</h1>
+    <div class="hint">蓝底黄字 + 黄弧 + 氧化色卡，为微信/抖音圆形头像优化。左侧改字，右侧实时看方形与圆形效果，一键导出 PNG。</div>
+
+    <label>厂名（黄字黑边）</label><input type="text" id="f-title" value="东蓬氧化厂">
+    <label>英文厂名</label><input type="text" id="f-entitle" value="DONGPENG OXIDATION PLANT">
+    <label>工艺标语</label><input type="text" id="f-services" value="专业抛光 · 拉丝 · 喷砂 · 氧化">
+    <label>优势行</label><input type="text" id="f-advantage" value="3.3米以内所有材料">
+    <label>联系人</label><input type="text" id="f-name" value="熊单金">
+    <label>电话</label><input type="text" id="f-phone" value="137 1064 0066">
+
+    <label>可选：右侧放人物或产品照片</label>
+    <div class="row">
+      <label class="upload">选择照片<input type="file" id="f-photo" accept="image/*"></label>
+      <span id="fileName">未选择（纯色版）</span>
+    </div>
+
+    <label>主色调</label>
+    <div class="row">
+      <span style="font-size:12px">蓝底</span><input type="color" id="f-bg" value="#1262BE">
+      <span style="font-size:12px;margin-left:8px">黄色</span><input type="color" id="f-yellow" value="#FFD429">
+    </div>
+    <div class="row" style="margin-top:8px;font-size:12px;color:#888">
+      <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:400"><input type="checkbox" id="f-swatch" checked> 显示氧化色卡</label>
+    </div>
+
+    <div class="btns">
+      <button class="primary" onclick="downloadPNG(false)">下载方形 PNG</button>
+      <button class="ghost" onclick="downloadPNG(true)">下载圆形 PNG</button>
+      <button class="ghost" onclick="downloadSVG()">下载 SVG</button>
+      <button class="ghost" onclick="location.reload()">恢复示例</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="preview-label">方形预览</div>
+    <svg id="poster" xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="blueBg" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#0B3F8C" id="bg1"/>
+      <stop offset="50%" stop-color="#1262BE" id="bg2"/>
+      <stop offset="100%" stop-color="#072A62" id="bg3"/>
+    </linearGradient>
+    <pattern id="brushed" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="8" y2="1" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="0.8"/>
+      <line x1="0" y1="4" x2="8" y2="4" stroke="#000000" stroke-opacity="0.05" stroke-width="0.6"/>
+    </pattern>
+    <linearGradient id="yellowTitle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF176" id="y1"/>
+      <stop offset="50%" stop-color="#FFD429" id="y2"/>
+      <stop offset="100%" stop-color="#F0A500" id="y3"/>
+    </linearGradient>
+    <linearGradient id="fadeX" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#FFF" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#FFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="photoMask"><rect x="300" y="0" width="340" height="640" fill="url(#fadeX)"/></mask>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#blueBg)"/>
+  <rect width="640" height="640" fill="url(#brushed)"/>
+
+  <!-- 左侧黄色弧线 -->
+  <g id="arcs" fill="none" stroke="#FFD429" stroke-linecap="round">
+    <path d="M -120 430 A 380 380 0 0 1 260 40" stroke-width="16" opacity="0.95"/>
+    <path d="M -70 430 A 330 330 0 0 1 240 80" stroke-width="5" opacity="0.75"/>
+  </g>
+  <path id="arc3" d="M 430 35 A 220 220 0 0 1 605 210" fill="none" stroke="#FFD429" stroke-width="5" opacity="0.45"/>
+
+  <!-- 可选人物/产品照片（默认隐藏，编辑器上传后显示） -->
+  <g id="photoGroup" mask="url(#photoMask)" style="display:none">
+    <image id="photoImage" x="300" y="0" width="340" height="640" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+
+  <!-- 主标题：黄字黑描边 -->
+  <text id="t-title" x="108" y="262" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="64" font-weight="900" letter-spacing="2"
+        fill="none" stroke="#0A1526" stroke-width="7" stroke-linejoin="round">东蓬氧化厂</text>
+  <text id="t-title2" x="108" y="262" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="64" font-weight="900" letter-spacing="2"
+        fill="url(#yellowTitle)">东蓬氧化厂</text>
+
+  <!-- 英文厂名 -->
+  <text id="t-entitle" x="112" y="302" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">DONGPENG OXIDATION PLANT</text>
+
+  <!-- 工艺标语 -->
+  <text id="t-services" x="112" y="344" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="600" letter-spacing="0.8" fill="#F0F6FF">专业抛光 · 拉丝 · 喷砂 · 氧化</text>
+
+  <!-- 优势行 -->
+  <text id="t-advantage" x="112" y="376" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" letter-spacing="1.5" fill="#FFE27A">3.3米以内所有材料</text>
+
+  <!-- 氧化色卡小条 -->
+  <g id="swatchBar" transform="translate(112, 392)">
+    <rect x="0"   y="0" width="40" height="12" fill="#DFE6EC"/>
+    <rect x="42"  y="0" width="40" height="12" fill="#D9C39A"/>
+    <rect x="84"  y="0" width="40" height="12" fill="#C29652"/>
+    <rect x="126" y="0" width="40" height="12" fill="#5A626B"/>
+    <rect x="168" y="0" width="40" height="12" fill="#1E2228"/>
+    <rect x="210" y="0" width="40" height="12" fill="#8C5A38"/>
+    <rect x="0" y="0" width="250" height="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  </g>
+
+  <!-- 联系人条 -->
+  <rect id="contactBg" x="105" y="422" width="430" height="52" rx="6" fill="#062A63" opacity="0.75"/>
+  <text id="t-name" x="122" y="456" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#FFFFFF">熊单金</text>
+  <line x1="232" y1="432" x2="232" y2="464" stroke="#FFD429" stroke-width="2" opacity="0.85"/>
+  <text id="t-phone" x="250" y="456" font-family="Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="2" fill="#FFE27A">137 1064 0066</text>
+</svg>
+    <div class="preview-label">圆形头像效果</div>
+    <div class="circle" id="circleStage"></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const roots = () => [$('poster'), $('circleStage').querySelector('svg')].filter(Boolean);
+const updateText = (id, val) => roots().forEach(r => { const el = r.querySelector('#'+id); if (el) el.textContent = val; });
+const bind = (a,b) => $(a).addEventListener('input', e => updateText(b, e.target.value));
+bind('f-title','t-title'); bind('f-title','t-title2'); bind('f-entitle','t-entitle');
+bind('f-services','t-services'); bind('f-advantage','t-advantage');
+bind('f-name','t-name'); bind('f-phone','t-phone');
+
+$('f-bg').addEventListener('input', e => {
+  const c = e.target.value;
+  roots().forEach(r => ['bg1','bg2','bg3'].forEach(id => {
+    const el = r.querySelector('#'+id); if (el) el.setAttribute('stop-color', c);
+  }));
+});
+$('f-yellow').addEventListener('input', e => {
+  const c = e.target.value;
+  roots().forEach(r => {
+    ['y1','y2','y3'].forEach(id => { const el = r.querySelector('#'+id); if (el) el.setAttribute('stop-color', c); });
+    ['arcs','arc3'].forEach(id => { const el = r.querySelector('#'+id); if (el) el.setAttribute('stroke', c); });
+    const line = r.querySelector('#contactBg').nextElementSibling;
+    if (line) line.setAttribute('stroke', c);
+  });
+});
+$('f-swatch').addEventListener('change', e => roots().forEach(r => {
+  const el = r.querySelector('#swatchBar'); if (el) el.style.display = e.target.checked ? '' : 'none';
+}));
+$('f-photo').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  $('fileName').textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = ev => roots().forEach(r => {
+    r.querySelector('#photoGroup').style.display = '';
+    r.querySelector('#photoImage').setAttribute('href', ev.target.result);
+  });
+  reader.readAsDataURL(file);
+});
+
+function serializeSVG(){
+  const c = $('poster').cloneNode(true);
+  c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  return new XMLSerializer().serializeToString(c);
+}
+function downloadSVG(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([serializeSVG()],{type:'image/svg+xml;charset=utf-8'}));
+  a.download = '东蓬氧化厂_头像.svg'; a.click();
+}
+function downloadPNG(round){
+  const url = URL.createObjectURL(new Blob([serializeSVG()],{type:'image/svg+xml;charset=utf-8'}));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = 640; c.height = 640;
+    const ctx = c.getContext('2d');
+    if (round) { ctx.beginPath(); ctx.arc(320,320,320,0,Math.PI*2); ctx.clip(); }
+    ctx.drawImage(img,0,0,640,640); URL.revokeObjectURL(url);
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png');
+    a.download = round ? '东蓬氧化厂_头像_圆形.png' : '东蓬氧化厂_头像_方形.png'; a.click();
+  };
+  img.onerror = () => { alert('导出失败，请改用下载 SVG'); URL.revokeObjectURL(url); };
+  img.src = url;
+}
+$('circleStage').innerHTML = serializeSVG();
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>五金氧化加工 · 名片海报编辑器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; background:#eef1f5; color:#222; }
+  .wrap { display:flex; min-height:100vh; }
+  .panel { width:370px; padding:24px; background:#fff; box-shadow:2px 0 12px rgba(0,0,0,.06); overflow-y:auto; }
+  h1 { font-size:18px; margin:0 0 6px; color:#243547; }
+  .hint { font-size:12px; color:#888; margin-bottom:18px; line-height:1.6; }
+  label { display:block; font-size:13px; font-weight:600; margin:13px 0 6px; }
+  input[type=text], textarea { width:100%; padding:9px 10px; border:1px solid #d5dae3; border-radius:6px; font-size:14px; font-family:inherit; }
+  textarea { resize:vertical; height:62px; }
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .btns { display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; }
+  button { padding:10px 16px; border:none; border-radius:6px; cursor:pointer; font-size:14px; font-family:inherit; }
+  .primary { background:#243547; color:#fff; }
+  .primary:hover { background:#16212E; }
+  .ghost { background:#eef2fa; color:#243547; }
+  .stage { flex:1; display:flex; align-items:center; justify-content:center; padding:30px; }
+  .stage svg { width:min(72vh, 620px); height:auto; box-shadow:0 12px 40px rgba(0,0,0,.2); }
+  .upload { display:inline-block; padding:9px 14px; background:#eef2fa; color:#243547; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; }
+  .upload input { display:none; }
+  .swatches { display:flex; gap:8px; }
+  .sw { width:34px; height:28px; border-radius:5px; border:2px solid transparent; cursor:pointer; }
+  .sw.active { border-color:#243547; }
+  #fileName { font-size:12px; color:#888; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>五金氧化加工 · 名片海报</h1>
+    <div class="hint">阳极氧化金属质感版。改文字、传照片、选配色，右侧实时预览，一键导出 1181×1181 成品图。全部在本机浏览器完成。</div>
+
+    <label>姓名</label><input type="text" id="f-name" value="熊单金">
+    <label>电话</label><input type="text" id="f-phone" value="137 1064 0066">
+    <label>色卡小标题</label><input type="text" id="f-cardlabel" value="阳极氧化 · 染色色卡">
+    <label>中文口号</label><input type="text" id="f-slogan" value="家居五金一体精工">
+    <label>英文口号（每行一句，最多三行）</label>
+    <textarea id="f-en">Masterful
+Craftsmanship
+Excellence</textarea>
+    <label>品牌英文（大 Logo）</label><input type="text" id="f-brand" value="Ceecent">
+    <label>品牌中文</label><input type="text" id="f-brandcn" value="西臣">
+
+    <label>人物照片（建议 ≥1000×1400，人物靠右）</label>
+    <div class="row">
+      <label class="upload">选择照片<input type="file" id="f-photo" accept="image/*"></label>
+      <span id="fileName">未选择（显示占位）</span>
+    </div>
+
+    <label>金属配色方案</label>
+    <div class="swatches" id="themes">
+      <div class="sw active" data-theme="silver" style="background:linear-gradient(135deg,#243547,#C29652)" title="银灰钛金"></div>
+      <div class="sw" data-theme="champagne" style="background:linear-gradient(135deg,#3B3228,#E8C88A)" title="香槟金"></div>
+      <div class="sw" data-theme="blackti" style="background:linear-gradient(135deg,#111418,#8FA5B8)" title="黑钛银"></div>
+      <div class="sw" data-theme="bronze" style="background:linear-gradient(135deg,#2A1F1B,#C97B4B)" title="古铜红"></div>
+    </div>
+
+    <div class="btns">
+      <button class="primary" onclick="downloadPNG()">下载 PNG</button>
+      <button class="ghost" onclick="downloadSVG()">下载 SVG</button>
+      <button class="ghost" onclick="location.reload()">恢复示例</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg id="poster" xmlns="http://www.w3.org/2000/svg" width="1181" height="1181" viewBox="0 0 1181 1181">
+      <defs>
+        <linearGradient id="metalBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#16212E" id="bg1"/>
+          <stop offset="42%" stop-color="#243547" id="bg2"/>
+          <stop offset="72%" stop-color="#1A2836" id="bg3"/>
+          <stop offset="100%" stop-color="#0E1720" id="bg4"/>
+        </linearGradient>
+        <pattern id="brushed" width="8" height="8" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="1" x2="8" y2="1" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="0.8"/>
+          <line x1="0" y1="4" x2="8" y2="4" stroke="#000000" stroke-opacity="0.06" stroke-width="0.6"/>
+          <line x1="0" y1="6.5" x2="8" y2="6.5" stroke="#FFFFFF" stroke-opacity="0.02" stroke-width="0.5"/>
+        </pattern>
+        <radialGradient id="sheen" cx="0.78" cy="0.25" r="0.7">
+          <stop offset="0%" stop-color="#7FB4D8" stop-opacity="0.28" id="sheen1"/>
+          <stop offset="55%" stop-color="#3E6C90" stop-opacity="0.08" id="sheen2"/>
+          <stop offset="100%" stop-color="#0E1720" stop-opacity="0" id="sheen3"/>
+        </radialGradient>
+        <linearGradient id="aluText" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="45%" stop-color="#E6EEF5"/>
+          <stop offset="52%" stop-color="#A9BCCB"/>
+          <stop offset="100%" stop-color="#F2F6FA"/>
+        </linearGradient>
+        <linearGradient id="titanium" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E8B96A" id="ti1"/>
+          <stop offset="50%" stop-color="#C98F3F" id="ti2"/>
+          <stop offset="100%" stop-color="#8C5B22" id="ti3"/>
+        </linearGradient>
+        <linearGradient id="photoFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+          <stop offset="14%" stop-color="#000" stop-opacity="0.55"/>
+          <stop offset="30%" stop-color="#000" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="photoMask"><rect x="430" y="0" width="751" height="1181" fill="url(#photoFade)"/></mask>
+      </defs>
+
+      <rect width="1181" height="1181" fill="url(#metalBg)"/>
+      <rect width="1181" height="1181" fill="url(#brushed)"/>
+      <rect width="1181" height="1181" fill="url(#sheen)"/>
+
+      <!-- 右上角铝型材截面图案 -->
+      <g opacity="0.95">
+        <path d="M 820 0 H 1181 V 360 L 1060 240 H 940 L 820 120 Z" fill="url(#titanium)" opacity="0.9"/>
+        <path d="M 900 0 H 1181 V 281 L 1080 180 H 980 L 900 100 Z" fill="#16212E" opacity="0.72" id="cutout"/>
+        <g stroke="url(#titanium)" stroke-width="4" fill="none" opacity="0.85">
+          <path d="M 945 0 V 130 H 1075 V 0"/>
+          <path d="M 985 0 V 90 H 1035 V 0"/>
+          <path d="M 1075 180 H 1181"/>
+          <path d="M 1181 225 H 1095"/>
+        </g>
+        <path d="M 820 120 L 940 240 L 1060 240 L 1181 360" stroke="#F6D9A0" stroke-width="2" fill="none" opacity="0.7" id="edge"/>
+      </g>
+
+      <!-- 左侧工业标尺线 -->
+      <line x1="56" y1="80" x2="56" y2="1100" stroke="#7FB4D8" stroke-width="2" opacity="0.28" id="ruler"/>
+      <g fill="#7FB4D8" opacity="0.4" id="ticks">
+        <rect x="50" y="120" width="12" height="2"/><rect x="50" y="340" width="12" height="2"/>
+        <rect x="50" y="560" width="12" height="2"/><rect x="50" y="780" width="12" height="2"/>
+        <rect x="50" y="1000" width="12" height="2"/>
+      </g>
+
+      <!-- 照片 -->
+      <g mask="url(#photoMask)">
+        <g id="placeholder">
+          <rect x="430" y="0" width="751" height="1181" fill="#1D2E40" id="phbg"/>
+          <path d="M 700 1181 C 690 980 720 860 800 800 C 760 760 740 680 745 590 C 748 470 810 390 900 390 C 995 390 1055 470 1058 590 C 1062 685 1040 760 1000 800 C 1085 860 1120 980 1115 1181 Z" fill="#0D1824" opacity="0.9"/>
+          <ellipse cx="900" cy="585" rx="122" ry="158" fill="#2B4258" opacity="0.9"/>
+          <path d="M 778 560 C 780 430 835 355 905 355 C 990 355 1030 430 1030 560 C 1015 500 980 455 900 455 C 830 455 795 500 778 560 Z" fill="#08121C"/>
+          <text x="805" y="1080" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#9FB8CE" opacity="0.85">此处替换为人物照片</text>
+        </g>
+        <image id="photoImage" x="430" y="0" width="751" height="1181" preserveAspectRatio="xMidYMid slice" style="display:none"/>
+      </g>
+
+      <text id="t-name" x="96" y="205" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="102" font-weight="700" letter-spacing="10" fill="url(#aluText)">熊单金</text>
+      <text id="t-phone" x="100" y="282" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" letter-spacing="4" fill="#E2ECF5">137 1064 0066</text>
+
+      <!-- 色卡 -->
+      <g transform="translate(100, 655)">
+        <text id="t-cardlabel" x="0" y="-16" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" letter-spacing="4" fill="#9FB8CE" opacity="0.85">阳极氧化 · 染色色卡</text>
+        <rect x="0"   y="0" width="54" height="22" fill="#DFE6EC"/>
+        <rect x="60"  y="0" width="54" height="22" fill="#D9C39A"/>
+        <rect x="120" y="0" width="54" height="22" fill="#C29652"/>
+        <rect x="180" y="0" width="54" height="22" fill="#5A626B"/>
+        <rect x="240" y="0" width="54" height="22" fill="#1E2228"/>
+        <rect x="300" y="0" width="54" height="22" fill="#8C5A38"/>
+        <rect x="0" y="0" width="354" height="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+      </g>
+
+      <text id="t-slogan" x="100" y="755" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="500" letter-spacing="13" fill="#F4F8FC">家居五金一体精工</text>
+      <text id="t-en1" x="100" y="822" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#C4D6E6">Masterful</text>
+      <text id="t-en2" x="100" y="860" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#C4D6E6">Craftsmanship</text>
+      <text id="t-en3" x="100" y="898" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#C4D6E6">Excellence</text>
+      <text id="t-brand" x="94" y="1050" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="126" font-weight="800" letter-spacing="1" fill="url(#aluText)">Ceecent</text>
+      <path d="M 592 926 L 610 906 L 601 934 Z" fill="url(#titanium)"/>
+      <text id="t-brandcn" x="100" y="1118" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="600" letter-spacing="16" fill="#DCE7F2">西臣</text>
+    </svg>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const bind = (a,b) => $(a).addEventListener('input', e => $(b).textContent = e.target.value);
+['name','phone','cardlabel','slogan','brand','brandcn'].forEach(k => bind('f-'+k, 't-'+k));
+$('f-en').addEventListener('input', e => {
+  const lines = e.target.value.split('\n');
+  for (let i=1;i<=3;i++) $('t-en'+i).textContent = lines[i-1] || '';
+});
+$('f-photo').addEventListener('change', e => {
+  const f = e.target.files[0]; if(!f) return;
+  $('fileName').textContent = f.name;
+  const r = new FileReader();
+  r.onload = ev => { $('photoImage').setAttribute('href', ev.target.result); $('photoImage').style.display=''; $('placeholder').style.display='none'; };
+  r.readAsDataURL(f);
+});
+const themes = {
+  silver:    { bg:['#16212E','#243547','#1A2836','#0E1720'], ti:['#E8B96A','#C98F3F','#8C5B22'], sheen:['#7FB4D8','#3E6C90'], cut:'#16212E', edge:'#F6D9A0' },
+  champagne: { bg:['#2B241C','#3B3228','#2E2720','#1A1612'], ti:['#F6DFA8','#D8B472','#9A743C'], sheen:['#E8C88A','#8C6E40'], cut:'#2B241C', edge:'#FFF0CB' },
+  blackti:   { bg:['#0C0F13','#181D24','#11151B','#06080B'], ti:['#C5D5E2','#8FA5B8','#5A6D7E'], sheen:['#8FA5B8','#3A4B5C'], cut:'#0C0F13', edge:'#E3EDF5' },
+  bronze:    { bg:['#221815','#2A1F1B','#231916','#140E0C'], ti:['#E7A377','#C97B4B','#8A4B29'], sheen:['#D48C63','#7A4228'], cut:'#221815', edge:'#FFD1B0' }
+};
+document.querySelectorAll('#themes .sw').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('#themes .sw').forEach(x=>x.classList.remove('active'));
+    sw.classList.add('active');
+    const t = themes[sw.dataset.theme];
+    ['bg1','bg2','bg3','bg4'].forEach((id,i)=>$(id).setAttribute('stop-color',t.bg[i]));
+    ['ti1','ti2','ti3'].forEach((id,i)=>$(id).setAttribute('stop-color',t.ti[i]));
+    $('sheen1').setAttribute('stop-color',t.sheen[0]); $('sheen2').setAttribute('stop-color',t.sheen[1]);
+    $('sheen3').setAttribute('stop-color',t.bg[3]);
+    $('cutout').setAttribute('fill',t.cut); $('edge').setAttribute('stroke',t.edge);
+    $('phbg').setAttribute('fill',t.bg[1]);
+  });
+});
+function serializeSVG(){
+  const c = $('poster').cloneNode(true);
+  c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  return new XMLSerializer().serializeToString(c);
+}
+function downloadSVG(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([serializeSVG()],{type:'image/svg+xml;charset=utf-8'}));
+  a.download='五金氧化_名片海报.svg'; a.click();
+}
+function downloadPNG(){
+  const url=URL.createObjectURL(new Blob([serializeSVG()],{type:'image/svg+xml;charset=utf-8'}));
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement('canvas'); c.width=1181; c.height=1181;
+    c.getContext('2d').drawImage(img,0,0,1181,1181); URL.revokeObjectURL(url);
+    const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='五金氧化_名片海报.png'; a.click();
+  };
+  img.onerror=()=>{alert('导出失败，请改用「下载 SVG」'); URL.revokeObjectURL(url);};
+  img.src=url;
+}
+</script>
+</body>
+</html>

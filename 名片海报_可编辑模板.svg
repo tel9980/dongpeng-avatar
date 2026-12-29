@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  名片 / 个人宣传海报 设计模板（1:1 方形，1181×1181）
+  使用方法：用浏览器或矢量软件打开，直接修改下方带 EDIT 标记的 text 内容；
+  照片：把 <g id="photo-placeholder"> 整段替换成你的 <image href="照片.jpg" .../>，
+        建议照片尺寸 ≥ 1000×1400，人物靠右，左侧留白以便与蓝色背景融合。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1181" height="1181" viewBox="0 0 1181 1181">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#092A78"/>
+      <stop offset="55%" stop-color="#0F3B9C"/>
+      <stop offset="100%" stop-color="#1749B4"/>
+    </linearGradient>
+    <linearGradient id="photoFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#000000" stop-opacity="0.65"/>
+      <stop offset="32%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="photoMask">
+      <rect x="430" y="0" width="751" height="1181" fill="url(#photoFade)"/>
+    </mask>
+    <radialGradient id="glow" cx="0.72" cy="0.42" r="0.55">
+      <stop offset="0%" stop-color="#3C6FE0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0F3B9C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1181" height="1181" fill="url(#bg)"/>
+  <rect width="1181" height="1181" fill="url(#glow)"/>
+
+  <!-- 右上角红色几何装饰块 -->
+  <path d="M 930 0 H 1181 V 285 C 1181 135 1085 38 930 0 Z" fill="#E1251B"/>
+  <path d="M 1090 0 H 1181 V 95 C 1145 75 1112 42 1090 0 Z" fill="#FF3B30" opacity="0.55"/>
+
+  <!-- ============ 照片区域：替换为你自己的照片 ============ -->
+  <g id="photo-placeholder" mask="url(#photoMask)">
+    <!-- 示例占位人物剪影（替换照片时删除本 g 内的所有图形，换成 <image href="你的照片.jpg" x="430" y="0" width="751" height="1181" preserveAspectRatio="xMidYMid slice"/>） -->
+    <rect x="430" y="0" width="751" height="1181" fill="#123F9E"/>
+    <!-- 头发/肩部剪影 -->
+    <path d="M 700 1181 C 690 980 720 860 800 800 C 760 760 740 680 745 590 C 748 470 810 390 900 390 C 995 390 1055 470 1058 590 C 1062 685 1040 760 1000 800 C 1085 860 1120 980 1115 1181 Z" fill="#071B52" opacity="0.85"/>
+    <ellipse cx="900" cy="585" rx="122" ry="158" fill="#1B4CB0" opacity="0.9"/>
+    <path d="M 778 560 C 780 430 835 355 905 355 C 990 355 1030 430 1030 560 C 1015 500 980 455 900 455 C 830 455 795 500 778 560 Z" fill="#061844"/>
+    <path d="M 760 620 C 745 790 790 870 830 900 L 820 690 Z" fill="#061844"/>
+    <path d="M 1040 620 C 1060 790 1015 870 975 900 L 985 690 Z" fill="#061844"/>
+    <!-- 照片区域提示 -->
+    <text x="805" y="1080" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#AFC8FF" opacity="0.9">此处替换为人物照片</text>
+  </g>
+
+  <!-- ============ 左侧文字区 ============ -->
+  <!-- EDIT 姓名 -->
+  <text x="96" y="205" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="102" font-weight="700" letter-spacing="10" fill="#FFFFFF">熊单金</text>
+
+  <!-- EDIT 电话 -->
+  <text x="100" y="282" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="400" letter-spacing="4" fill="#E8F0FF">137 1064 0066</text>
+
+  <!-- EDIT 中文口号 -->
+  <text x="100" y="735" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="500" letter-spacing="13" fill="#F4F7FF">家居五金一体精工</text>
+
+  <!-- EDIT 英文口号（三行） -->
+  <text x="100" y="805" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#D6E3FF">Masterful</text>
+  <text x="100" y="843" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#D6E3FF">Craftsmanship</text>
+  <text x="100" y="881" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#D6E3FF">Excellence</text>
+
+  <!-- EDIT 品牌英文 -->
+  <text x="94" y="1040" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="126" font-weight="800" letter-spacing="1" fill="#FFFFFF">Ceecent</text>
+  <!-- 品牌 Logo 红色小角装饰（跟随品牌文字末尾，可按实际字宽微调 x） -->
+  <path d="M 592 916 L 608 898 L 600 924 Z" fill="#E1251B"/>
+
+  <!-- EDIT 品牌中文 -->
+  <text x="100" y="1110" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="600" letter-spacing="16" fill="#EDF3FF">西臣</text>
+</svg>

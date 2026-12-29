@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 五金氧化加工 名片海报模板 1181x1181；修改带 EDIT 的文字，照片替换 photo-placeholder 段 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1181" height="1181" viewBox="0 0 1181 1181">
+  <defs>
+    <!-- 阳极氧化金属底 -->
+    <linearGradient id="metalBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16212E"/>
+      <stop offset="42%" stop-color="#243547"/>
+      <stop offset="72%" stop-color="#1A2836"/>
+      <stop offset="100%" stop-color="#0E1720"/>
+    </linearGradient>
+    <!-- 金属拉丝细纹 -->
+    <pattern id="brushed" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="8" y2="1" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="0.8"/>
+      <line x1="0" y1="4" x2="8" y2="4" stroke="#000000" stroke-opacity="0.06" stroke-width="0.6"/>
+      <line x1="0" y1="6.5" x2="8" y2="6.5" stroke="#FFFFFF" stroke-opacity="0.02" stroke-width="0.5"/>
+    </pattern>
+    <!-- 氧化光泽高光 -->
+    <radialGradient id="sheen" cx="0.78" cy="0.25" r="0.7">
+      <stop offset="0%" stop-color="#7FB4D8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#3E6C90" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0E1720" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 铝金属光泽文字 -->
+    <linearGradient id="aluText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#E6EEF5"/>
+      <stop offset="52%" stop-color="#A9BCCB"/>
+      <stop offset="100%" stop-color="#F2F6FA"/>
+    </linearGradient>
+    <!-- 钛金/香槟点缀 -->
+    <linearGradient id="titanium" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8B96A"/>
+      <stop offset="50%" stop-color="#C98F3F"/>
+      <stop offset="100%" stop-color="#8C5B22"/>
+    </linearGradient>
+    <!-- 照片左缘渐隐 -->
+    <linearGradient id="photoFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="30%" stop-color="#000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="photoMask"><rect x="430" y="0" width="751" height="1181" fill="url(#photoFade)"/></mask>
+  </defs>
+
+  <!-- 底色 + 拉丝 + 光泽 -->
+  <rect width="1181" height="1181" fill="url(#metalBg)"/>
+  <rect width="1181" height="1181" fill="url(#brushed)"/>
+  <rect width="1181" height="1181" fill="url(#sheen)"/>
+
+  <!-- 右上角：铝型材截面几何图案（氧化加工行业符号） -->
+  <g opacity="0.95">
+    <path d="M 820 0 H 1181 V 360 L 1060 240 H 940 L 820 120 Z" fill="url(#titanium)" opacity="0.9"/>
+    <path d="M 900 0 H 1181 V 281 L 1080 180 H 980 L 900 100 Z" fill="#16212E" opacity="0.72"/>
+    <!-- 型材腔体线条 -->
+    <g stroke="url(#titanium)" stroke-width="4" fill="none" opacity="0.85">
+      <path d="M 945 0 V 130 H 1075 V 0"/>
+      <path d="M 985 0 V 90 H 1035 V 0"/>
+      <path d="M 1075 180 H 1181"/>
+      <path d="M 1181 225 H 1095"/>
+    </g>
+    <!-- 金属切面亮边 -->
+    <path d="M 820 120 L 940 240 L 1060 240 L 1181 360" stroke="#F6D9A0" stroke-width="2" fill="none" opacity="0.7"/>
+  </g>
+
+  <!-- 左侧竖向细装饰线（工业标尺感） -->
+  <line x1="56" y1="80" x2="56" y2="1100" stroke="#7FB4D8" stroke-width="2" opacity="0.28"/>
+  <g fill="#7FB4D8" opacity="0.4">
+    <rect x="50" y="120" width="12" height="2"/>
+    <rect x="50" y="340" width="12" height="2"/>
+    <rect x="50" y="560" width="12" height="2"/>
+    <rect x="50" y="780" width="12" height="2"/>
+    <rect x="50" y="1000" width="12" height="2"/>
+  </g>
+
+  <!-- ============ 照片区域 ============ -->
+  <g id="photo-placeholder" mask="url(#photoMask)">
+    <rect x="430" y="0" width="751" height="1181" fill="#1D2E40"/>
+    <path d="M 700 1181 C 690 980 720 860 800 800 C 760 760 740 680 745 590 C 748 470 810 390 900 390 C 995 390 1055 470 1058 590 C 1062 685 1040 760 1000 800 C 1085 860 1120 980 1115 1181 Z" fill="#0D1824" opacity="0.9"/>
+    <ellipse cx="900" cy="585" rx="122" ry="158" fill="#2B4258" opacity="0.9"/>
+    <path d="M 778 560 C 780 430 835 355 905 355 C 990 355 1030 430 1030 560 C 1015 500 980 455 900 455 C 830 455 795 500 778 560 Z" fill="#08121C"/>
+    <text x="805" y="1080" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#9FB8CE" opacity="0.85">此处替换为人物照片</text>
+  </g>
+
+  <!-- ============ 左侧文字区 ============ -->
+  <!-- EDIT 姓名 -->
+  <text x="96" y="205" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="102" font-weight="700" letter-spacing="10" fill="url(#aluText)">熊单金</text>
+
+  <!-- EDIT 电话 -->
+  <text x="100" y="282" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" letter-spacing="4" fill="#E2ECF5">137 1064 0066</text>
+
+  <!-- 氧化色卡条：银白 / 香槟 / 钛金 / 深灰 / 黑 / 古铜 -->
+  <g transform="translate(100, 655)">
+    <text x="0" y="-16" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" letter-spacing="4" fill="#9FB8CE" opacity="0.85">阳极氧化 · 染色色卡</text>
+    <rect x="0"   y="0" width="54" height="22" fill="#DFE6EC"/>
+    <rect x="60"  y="0" width="54" height="22" fill="#D9C39A"/>
+    <rect x="120" y="0" width="54" height="22" fill="#C29652"/>
+    <rect x="180" y="0" width="54" height="22" fill="#5A626B"/>
+    <rect x="240" y="0" width="54" height="22" fill="#1E2228"/>
+    <rect x="300" y="0" width="54" height="22" fill="#8C5A38"/>
+    <rect x="0" y="0" width="354" height="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+  </g>
+
+  <!-- EDIT 中文口号 -->
+  <text x="100" y="755" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="500" letter-spacing="13" fill="#F4F8FC">家居五金一体精工</text>
+
+  <!-- EDIT 英文口号 -->
+  <text x="100" y="822" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#C4D6E6">Masterful</text>
+  <text x="100" y="860" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#C4D6E6">Craftsmanship</text>
+  <text x="100" y="898" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="2" fill="#C4D6E6">Excellence</text>
+
+  <!-- EDIT 品牌英文（金属光泽） -->
+  <text x="94" y="1050" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="126" font-weight="800" letter-spacing="1" fill="url(#aluText)">Ceecent</text>
+  <!-- 品牌红色/钛金角标 -->
+  <path d="M 592 926 L 610 906 L 601 934 Z" fill="url(#titanium)"/>
+
+  <!-- EDIT 品牌中文 -->
+  <text x="100" y="1118" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="600" letter-spacing="16" fill="#DCE7F2">西臣</text>
+</svg>
