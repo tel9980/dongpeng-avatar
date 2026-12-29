@@ -67,3 +67,7 @@ node build.js
 
 - Node + `sharp`（渲染 PNG）
 - Python3 + `fonttools`（SVG 转曲）
+
+## 历史版本
+
+早期迭代稿（个人头像版、简洁头像版、氧化厂宣传、融合版、五金氧化、名片海报等）在 `archive/` 里，根目录只保留当前主推的三档。
