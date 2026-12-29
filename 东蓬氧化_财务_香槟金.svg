@@ -46,6 +46,8 @@
     <circle cx="320" cy="320" r="295" stroke-width="0.7" opacity="0.55"/>
   </g>
 
+  <!-- 内容整体随金环放大 10%（以画布中心为缩放点） -->
+  <g id="content" transform="translate(320, 320) scale(1.1) translate(-320, -320)">
   <!-- 六边形铝型材截面徽标 -->
   <g id="emblem" transform="translate(320, 128) scale(0.9)">
     <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="url(#hexFace)" stroke="url(#gold)" stroke-width="2.2"/>
@@ -94,6 +96,7 @@
     <rect x="0" y="0" width="260" height="9" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="0.6"/>
   </g>
 
+  <g id="contactGroup">
   <!-- 分隔细线：把企业信息块与下方联系信息分开 -->
   <g id="contactDivider">
     <line x1="220" y1="466" x2="420" y2="466" stroke="url(#gold)" stroke-width="0.9" opacity="0.55"/>
@@ -107,4 +110,6 @@
   <!-- 姓名：最后一行、落款 -->
   <text id="t-name" x="320" y="548" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
         font-size="26" font-weight="800" letter-spacing="6" fill="#4A3620">财务</text>
+  </g>
+  </g>
 </svg>
