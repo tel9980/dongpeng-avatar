@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="blueBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#1E4668" id="bg1" />
+      <stop offset="50%" stop-color="#346E99" id="bg2" />
+      <stop offset="100%" stop-color="#183B59" id="bg3" />
+    </linearGradient>
+    <pattern id="brushed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="1" x2="6" y2="1" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="0.7" />
+      <line x1="0" y1="4" x2="6" y2="4" stroke="#000000" stroke-opacity="0.03" stroke-width="0.6" />
+    </pattern>
+    <radialGradient id="halo" cx="0.5" cy="0.3" r="0.58">
+      <stop offset="0%" stop-color="#8BC4ED" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#183B59" stop-opacity="0" id="glow2" />
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" id="m1" />
+      <stop offset="45%" stop-color="#E7EFF6" id="m2" />
+      <stop offset="52%" stop-color="#AEBFCC" id="m3" />
+      <stop offset="100%" stop-color="#F4F8FC" id="m4" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7E2AA" id="g1" />
+      <stop offset="50%" stop-color="#D5AE68" id="g2" />
+      <stop offset="100%" stop-color="#9C7539" id="g3" />
+    </linearGradient>
+    <linearGradient id="hexFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8EFF5" id="h1" />
+      <stop offset="50%" stop-color="#A4B5C3" id="h2" />
+      <stop offset="100%" stop-color="#617587" id="h3" />
+    </linearGradient>
+    <linearGradient id="film" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFEFC6" id="f1" />
+      <stop offset="55%" stop-color="#D5AE68" id="f2" />
+      <stop offset="100%" stop-color="#8A5F22" id="f3" />
+    </linearGradient>
+    <filter id="titleShadow" x="-10%" y="-14%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#0A1E30" flood-opacity="0.42" id="titleDrop" />
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#blueBg)" />
+  <rect width="640" height="640" fill="url(#brushed)" />
+  <rect width="640" height="640" fill="url(#halo)" />
+
+  
+  <g id="rings" fill="none" stroke="url(#gold)" opacity="0.65">
+    <circle cx="320" cy="320" r="306" stroke-width="1.4" />
+  </g>
+
+  
+  
+  
+  <g id="emblem" transform="translate(320, 225) scale(1.3)">
+    
+    <path d="M0,-58 L50,-29 L50,29 L0,58 L-50,29 L-50,-29 Z M0,-52 L-45,-26 L-45,26 L0,52 L45,26 L45,-26 Z" fill="url(#film)" fill-rule="evenodd" opacity="0.9" />
+    <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="url(#hexFace)" stroke="url(#gold)" stroke-width="2.2" />
+    <polygon id="hexInner" points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="#0B1A2B" stroke="#C7D5E0" stroke-width="1.4" />
+    <g stroke="url(#gold)" stroke-width="1.5" opacity="0.92">
+      <line x1="0" y1="-34" x2="0" y2="-17" />
+      <line x1="29" y1="-17" x2="14.5" y2="-8.5" />
+      <line x1="29" y1="17" x2="14.5" y2="8.5" />
+      <line x1="0" y1="34" x2="0" y2="17" />
+      <line x1="-29" y1="17" x2="-14.5" y2="8.5" />
+      <line x1="-29" y1="-17" x2="-14.5" y2="-8.5" />
+    </g>
+    <rect id="hexRect" x="-11" y="-11" width="22" height="22" fill="#0D2036" stroke="#C7D5E0" stroke-width="0.9" />
+    <circle cx="0" cy="0" r="5" fill="url(#gold)" />
+  </g>
+
+  
+  <g id="t-title" fill="url(#metal)" stroke="url(#metal)" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" filter="url(#titleShadow)"><path transform="translate(82.00 452.00) scale(0.11600 -0.11600)" d="M232 260C195 169 129 76 58 18C87 0 136 -38 159 -59C231 9 306 119 352 227ZM664 212C733 134 816 26 851 -43L961 14C922 84 835 187 765 261ZM71 722V607H277C247 557 220 519 205 501C173 459 151 435 122 427C138 392 159 330 166 305C175 315 229 321 283 321H489V57C489 43 484 39 467 39C450 38 396 39 344 41C362 7 382 -47 388 -82C461 -82 518 -79 558 -59C599 -39 611 -6 611 55V321H885L886 437H611V565H489V437H309C348 488 388 546 426 607H932V722H492C508 752 524 782 538 812L405 859C386 812 364 766 341 722Z" /><path transform="translate(202.00 452.00) scale(0.11600 -0.11600)" d="M64 599C104 546 158 474 182 430L286 488C258 531 202 599 161 649ZM613 850V795H384V850H265V795H53V697H265V637H384V697H613V640H732V697H946V795H732V850ZM501 674C462 620 391 562 289 522C310 507 340 472 353 449C384 465 413 481 439 498C459 482 481 466 504 453C432 432 352 419 271 411C287 391 307 354 316 331C421 345 524 367 613 402C701 370 803 351 914 342C927 369 952 409 973 429C885 433 800 443 726 458C780 493 826 536 859 589L795 622L777 619H576L603 655ZM506 546H702C676 525 645 507 610 491C569 506 534 525 506 546ZM562 376V331H364V267H562V236H381V175H562V143H335V75H562V27H670V75H905V143H670V175H842V236H670V267H854V331H670V376ZM271 368H51V267H160V88C117 68 71 35 26 -4L101 -94C152 -35 206 23 243 23C268 23 304 -6 350 -30C423 -67 508 -80 627 -80C718 -80 868 -76 939 -72C942 -44 957 4 969 31C874 20 728 14 630 14C521 14 435 22 368 56C325 78 298 98 271 107Z" /><path transform="translate(322.00 452.00) scale(0.11600 -0.11600)" d="M260 643V560H848V643ZM235 852C189 746 104 645 13 584C36 562 77 512 93 488C157 536 220 604 272 680H935V768H325L349 818ZM175 415C186 396 197 373 204 352H80V269H318V231H117V151H318V110H56V22H318V-90H435V22H681V110H435V151H630V231H435V269H663V352H547L590 415L523 432H688C692 129 716 -90 865 -90C942 -90 964 -35 972 97C948 114 918 145 896 173C894 87 889 30 874 30C815 30 805 242 808 523H150V432H241ZM282 432H470C460 407 443 377 429 352H320C313 375 298 407 282 432Z" /><path transform="translate(442.00 452.00) scale(0.11600 -0.11600)" d="M284 854C228 709 130 567 29 478C52 450 91 385 106 356C131 380 156 408 181 438V-89H308V241C336 217 370 181 387 158C424 176 462 197 501 220V118C501 -28 536 -72 659 -72C683 -72 781 -72 806 -72C927 -72 958 1 972 196C937 205 883 230 853 253C846 88 838 48 794 48C774 48 697 48 677 48C637 48 631 57 631 116V308C751 399 867 512 960 641L845 720C786 628 711 545 631 472V835H501V368C436 322 371 284 308 254V621C345 684 379 750 406 814Z" /></g></svg>

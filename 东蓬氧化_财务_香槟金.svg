@@ -31,6 +31,11 @@
       <stop offset="50%" stop-color="#C9A874" id="h2"/>
       <stop offset="100%" stop-color="#8A6A3E" id="h3"/>
     </linearGradient>
+    <linearGradient id="film" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6E3BC" id="f1"/>
+      <stop offset="55%" stop-color="#B98A44" id="f2"/>
+      <stop offset="100%" stop-color="#6E4A18" id="f3"/>
+    </linearGradient>
     <filter id="titleShadow" x="-10%" y="-14%" width="120%" height="130%">
       <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#E8D9BE" flood-opacity="0.42" id="titleDrop"/>
     </filter>
@@ -50,6 +55,9 @@
   <g id="content" transform="translate(320, 320) scale(1.1) translate(-320, -320)">
   <!-- 六边形铝型材截面徽标 -->
   <g id="emblem" transform="translate(320, 128) scale(0.9)">
+    <!-- 阳极氧化膜：包在截面外的一圈渐变膜层 -->
+    <path d="M0,-58 L50,-29 L50,29 L0,58 L-50,29 L-50,-29 Z M0,-52 L-45,-26 L-45,26 L0,52 L45,26 L45,-26 Z"
+          fill="url(#film)" fill-rule="evenodd" opacity="0.9"/>
     <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="url(#hexFace)" stroke="url(#gold)" stroke-width="2.2"/>
     <polygon id="hexInner" points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="#3A2A17" stroke="#E6D2AE" stroke-width="1.4"/>
     <g stroke="url(#gold)" stroke-width="1.5" opacity="0.92">
@@ -71,9 +79,9 @@
         filter="url(#titleShadow)">东蓬氧化</text>
   <!-- 英文品牌名 + 中文/英文口号 -->
   <text id="t-entitle" x="320" y="326" text-anchor="middle" font-family="Arial, sans-serif"
-        font-size="15" font-weight="700" letter-spacing="3.2" fill="url(#gold)">DONGPENG PRECISION ANODIZING</text>
+        font-size="15" font-weight="700" letter-spacing="3.2" fill="#5A3A12">DONGPENG PRECISION ANODIZING</text>
   <text id="t-sloganCn" x="320" y="348" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"
-        font-size="15" font-weight="700" letter-spacing="4" fill="url(#gold)">专业 · 品质 · 高效</text>
+        font-size="15" font-weight="700" letter-spacing="4" fill="#5A3A12">专业 · 品质 · 高效</text>
 
   <!-- 金色菱形分隔 -->
   <g id="divider">
