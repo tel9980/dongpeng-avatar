@@ -3,7 +3,7 @@
 用法：python3 outline_svg.py 输入.svg 输出.svg
 依赖：fonttools（pip install fonttools）
 """
-import re, sys
+import re, sys, os
 from xml.etree import ElementTree as ET
 
 from fontTools.ttLib import TTFont, TTCollection

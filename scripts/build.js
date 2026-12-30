@@ -15,8 +15,8 @@ try {
   sharp = require('/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/sharp');
 }
 
-const DIR = __dirname;
-const BASE = fs.readFileSync(path.join(DIR, '东蓬氧化_徽标优化版.svg'), 'utf8');
+const DIR = path.join(__dirname, '..');
+const BASE = fs.readFileSync(path.join(DIR, 'src', '东蓬氧化_徽标优化版.svg'), 'utf8');
 
 /* ---------------- 主题：亮蓝 / 香槟金 ---------------- */
 const THEMES = {
@@ -169,7 +169,7 @@ async function render(svg, outBase, circleOnly) {
 
 function outline(svgPath, outPath) {
   try {
-    execFileSync('python3', [path.join(DIR, 'outline_svg.py'), svgPath, outPath], { stdio: 'pipe' });
+    execFileSync('python3', [path.join(__dirname, 'outline_svg.py'), svgPath, outPath], { stdio: 'pipe' });
     return true;
   } catch (e) {
     console.warn('  转曲失败：', e.message.split('\n')[0]);
@@ -183,12 +183,12 @@ function outline(svgPath, outPath) {
       const label = tname === 'blue' ? '亮蓝' : '香槟金';
       const svgName = v.svgName(label);
       const svg = recolor(v.make(BASE), theme);
-      const outSvg = path.join(DIR, `${svgName}.svg`);
+      const outSvg = path.join(DIR, 'src', `${svgName}.svg`);
       fs.writeFileSync(outSvg, svg);
-      await render(svg, path.join(DIR, v.pngPrefix(label)));
-      outline(outSvg, path.join(DIR, `${svgName}_转曲.svg`));
+      await render(svg, path.join(DIR, 'png', v.pngPrefix(label)));
+      outline(outSvg, path.join(DIR, 'src', `${svgName}_转曲.svg`));
       if (v.editor) {
-        const editor = path.join(DIR, v.editor(label));
+        const editor = path.join(DIR, 'editor', v.editor(label));
         if (fs.existsSync(editor)) {
           let html = fs.readFileSync(editor, 'utf8');
           html = html.replace(/<svg id="poster"[\s\S]*?<\/svg>/, bodyForEditor(svg));
